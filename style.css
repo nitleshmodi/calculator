@@ -1,0 +1,113 @@
+/* Google Fonts se ek clean font import karein */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+/* Basic Reset aur Body Styling */
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #e0e0e0; /* Light grey background */
+    font-family: 'Roboto', sans-serif;
+}
+
+/* Calculator Container */
+.calculator {
+    width: 300px;
+    background-color: #f8f8f8;
+    border-radius: 15px;
+    box-shadow: 
+        10px 10px 20px #bebebe, /* Neumorphism effect ke liye outer shadow */
+        -10px -10px 20px #ffffff;
+    padding: 20px;
+}
+
+/* Display (Input Field) */
+#display {
+    width: calc(100% - 10px); /* Padding compensate karne ke liye */
+    height: 60px;
+    margin-bottom: 20px;
+    border: none;
+    background-color: #ffffff;
+    border-radius: 10px;
+    text-align: right;
+    font-size: 2.5em;
+    padding: 0 10px;
+    box-shadow: 
+        inset 5px 5px 10px #bebebe, /* Inner shadow for sunk-in effect */
+        inset -5px -5px 10px #ffffff;
+    color: #333;
+    overflow-x: auto; /* Agar number bada ho toh scroll ho sake */
+}
+
+/* Buttons Grid */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 equal columns */
+    gap: 10px;
+}
+
+/* Common Button Styling */
+.btn {
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    /* Default Neumorphism button style */
+    background-color: #f8f8f8;
+    box-shadow: 
+        5px 5px 10px #bebebe,
+        -5px -5px 10px #ffffff;
+    color: #333;
+}
+
+/* Button Hover and Active States */
+.btn:hover {
+    box-shadow: 
+        3px 3px 6px #bebebe,
+        -3px -3px 6px #ffffff;
+}
+
+.btn:active {
+    /* Click hone par sunk-in effect */
+    box-shadow: 
+        inset 3px 3px 6px #bebebe,
+        inset -3px -3px 6px #ffffff;
+    background-color: #f0f0f0;
+}
+
+/* Operator Buttons (AC, DEL, /, *, -, +) */
+.operator {
+    color: #ff9500; /* Orange color for operators */
+    font-weight: bold;
+}
+
+/* Equal Button */
+.equal {
+    grid-column: span 1;
+    background-color: #ff9500;
+    color: white;
+    font-weight: bold;
+}
+
+.equal:active {
+    background-color: #e58800; /* Darker orange on click */
+}
+
+/* Specific styling for '0' button to span 2 columns */
+.zero {
+    grid-column: span 2;
+    text-align: left;
+    padding-left: 25px; 
+}
+.footer-text {
+    margin-top: 20px; /* Calculator se thoda space dene ke liye */
+    color: #666; /* Thoda halka grey color */
+    font-size: 0.9em;
+    text-align: center; /* Text ko center align karne ke liye */
+    font-weight: 500;
+}
